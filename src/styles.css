@@ -59,9 +59,19 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-scene-night: var(--scene-night);
+  --color-scene-ink: var(--scene-ink);
+  --color-scene-rock: var(--scene-rock);
+  --color-scene-ember: var(--scene-ember);
+  --color-scene-flame: var(--scene-flame);
 }
 
 :root {
+  --scene-night: oklch(0.19 0.015 270);
+  --scene-ink: oklch(0.97 0.012 95);
+  --scene-rock: oklch(0.37 0.022 270);
+  --scene-ember: oklch(0.61 0.19 35);
+  --scene-flame: oklch(0.84 0.15 80);
   --radius: 1.1rem;
   --background: oklch(0.981 0.014 95);
   --foreground: oklch(0.27 0.03 150);

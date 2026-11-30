@@ -10,3 +10,5 @@
 - [x] Let today's entries be decremented safely, and make the Paradise scene read the cumulative total by default.
 - [x] Remove the requested verse from displayed content and show the supplied introduction on the home screen.
 - [x] Diagnose and verify all page-loading failures without changing private access boundaries (all 23 content pages open; signed-in community and legacy daily logs verified).
+- [ ] Add seven symbolic fire layers with private daily and cumulative reflection records saved to the account.
+- [ ] Connect the new page to a wide Paradise view and verify recording, repair, and account persistence on mobile.

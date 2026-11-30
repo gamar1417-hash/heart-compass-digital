@@ -32,6 +32,7 @@ import { Route as TawbahRouteImport } from './routes/tawbah'
 import { Route as WasfRouteImport } from './routes/wasf'
 import { Route as AuthenticatedCommunityRouteImport } from './routes/_authenticated/community'
 import { Route as AuthenticatedFriendsRouteImport } from './routes/_authenticated/friends'
+import { Route as AuthenticatedNarRouteImport } from './routes/_authenticated/nar'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 
 const IndexRoute = IndexRouteImport.update({
@@ -148,6 +149,11 @@ const AuthenticatedFriendsRoute = AuthenticatedFriendsRouteImport.update({
   path: '/friends',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedNarRoute = AuthenticatedNarRouteImport.update({
+  id: '/nar',
+  path: '/nar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/wasf': typeof WasfRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/friends': typeof AuthenticatedFriendsRoute
+  '/nar': typeof AuthenticatedNarRoute
   '/profile': typeof AuthenticatedProfileRoute
 }
 export interface FileRoutesByTo {
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/wasf': typeof WasfRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/friends': typeof AuthenticatedFriendsRoute
+  '/nar': typeof AuthenticatedNarRoute
   '/profile': typeof AuthenticatedProfileRoute
 }
 export interface FileRoutesById {
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/wasf': typeof WasfRoute
   '/_authenticated/community': typeof AuthenticatedCommunityRoute
   '/_authenticated/friends': typeof AuthenticatedFriendsRoute
+  '/_authenticated/nar': typeof AuthenticatedNarRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
 }
 export interface FileRouteTypes {
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/wasf'
     | '/community'
     | '/friends'
+    | '/nar'
     | '/profile'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/wasf'
     | '/community'
     | '/friends'
+    | '/nar'
     | '/profile'
   id:
     | '__root__'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/wasf'
     | '/_authenticated/community'
     | '/_authenticated/friends'
+    | '/_authenticated/nar'
     | '/_authenticated/profile'
   fileRoutesById: FileRoutesById
 }
@@ -497,6 +509,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFriendsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/nar': {
+      id: '/_authenticated/nar'
+      path: '/nar'
+      fullPath: '/nar'
+      preLoaderRoute: typeof AuthenticatedNarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -510,12 +529,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedCommunityRoute: typeof AuthenticatedCommunityRoute
   AuthenticatedFriendsRoute: typeof AuthenticatedFriendsRoute
+  AuthenticatedNarRoute: typeof AuthenticatedNarRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCommunityRoute: AuthenticatedCommunityRoute,
   AuthenticatedFriendsRoute: AuthenticatedFriendsRoute,
+  AuthenticatedNarRoute: AuthenticatedNarRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
 }
 

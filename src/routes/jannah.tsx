@@ -1,7 +1,8 @@
- import React from 'react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useDayLog } from '../lib/store';
-import { ParadiseScene } from "@/components/paradise";
+import { paradiseCounts, paradiseStage } from "@/components/paradise";
+import { Button } from "@/components/ui/button";
+import { Flame, Plus } from "lucide-react";
 
 export const Route = createFileRoute('/jannah')({
   head: () => ({ meta: [
@@ -15,28 +16,31 @@ export const Route = createFileRoute('/jannah')({
   component: Jannah,
 });
 
-export default function Jannah() {
+function Jannah() {
   const { lifetimeTotal } = useDayLog();
+  const stage = paradiseStage(lifetimeTotal);
+  const counts = paradiseCounts(lifetimeTotal);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
-      <div className="p-4 bg-emerald-700 text-white text-center shadow-md">
+    <div className="space-y-4 pb-6">
+      <div className="text-center">
         <h1 className="text-2xl font-bold">الجنة ونعيمها</h1>
-        <p className="text-sm mt-1 opacity-90">«سَلَامٌ عَلَيْكُمْ بِمَا صَبَرْتُمْ فَنِعْمَ عُقْبَى الدَّارِ»</p>
+        <p className="mt-1 text-sm text-muted-foreground">«سَلَامٌ عَلَيْكُمْ بِمَا صَبَرْتُمْ فَنِعْمَ عُقْبَى الدَّارِ» · الرعد: ٢٤</p>
       </div>
-      
-      <div className="p-4 max-w-4xl mx-auto">
-        <div className="bg-white rounded-xl shadow p-4 mb-4 text-center border-l-4 border-emerald-500">
-          <p className="text-gray-600 text-sm mb-1">الرصيد التراكمي للأعمال</p>
-          <p className="text-3xl font-bold text-emerald-600">{lifetimeTotal}</p>
-          <p className="text-xs text-gray-400 mt-2">
-            *هذا المشهد هو تمثيل تحفيزي رمزي فقط ولا يعبر عن الجنة الحقيقية أو حساب الأجر الإلهي.
-          </p>
-        </div>
-
-        <div className="h-[500px] w-full rounded-xl overflow-hidden shadow-lg border-2 border-emerald-100 relative">
-          <ParadiseScene />
-        </div>
+      <div className="-mx-4">
+        <img src={stage.image} alt={stage.hint} width={1920} height={1088} className="block h-auto w-full" fetchPriority="high" />
+      </div>
+      <div className="space-y-2 border-b border-border pb-4 text-center">
+        <h2 className="text-xl font-bold text-primary">{stage.label}</h2>
+        <p className="text-sm text-muted-foreground">{stage.hint}</p>
+        <p className="text-sm">🌴 {counts.palms} · 🌸 {counts.flowers} · 🏰 {counts.palaces} · 💧 {counts.rivers}</p>
+        <p className="text-lg font-bold text-primary">{lifetimeTotal} تسجيل تراكمي للأعمال</p>
+        <p className="text-xs text-muted-foreground">{stage.next ? `المشهد التالي عند ${stage.next} تسجيلاً` : "المشهد الأوسع مفتوح، وتستمر تسجيلاتك"}</p>
+      </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">مشهد تحفيزي رمزي، وليس تصويراً للجنة الحقيقية أو حساباً للأجر الإلهي؛ وسجلّ مراجعات النار منفصل عنه.</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button asChild className="h-11"><Link to="/deeds"><Plus />سجّل عملاً</Link></Button>
+        <Button asChild variant="outline" className="h-11"><Link to="/nar"><Flame />النار وباب الرجوع</Link></Button>
       </div>
     </div>
   );
