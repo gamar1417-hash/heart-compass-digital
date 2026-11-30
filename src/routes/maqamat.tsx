@@ -14,6 +14,8 @@ export const Route = createFileRoute("/maqamat")({
       },
       { property: "og:title", content: "فهرس المقامات والمسارات" },
       { property: "og:description", content: "أكثر من ١٥٦ تذكيراً صغيراً منظّماً في مقامات." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Maqamat,

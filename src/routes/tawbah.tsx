@@ -14,6 +14,8 @@ export const Route = createFileRoute("/tawbah")({
       },
       { property: "og:title", content: "التوبة والحقوق" },
       { property: "og:description", content: "حقوق الناس لا تسقط بالندم وحده، والباب مفتوح دائماً." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Tawbah,

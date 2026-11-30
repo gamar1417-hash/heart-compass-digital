@@ -13,6 +13,8 @@ export const Route = createFileRoute("/sections")({
       },
       { property: "og:title", content: "مسارات الحياة" },
       { property: "og:description", content: "نيّة وخطة يومية وتذكير وملاحظات خاصة لكل مسار." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Sections,

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/tadabbur")({
       },
       { property: "og:title", content: "وليَدَّبّروا" },
       { property: "og:description", content: "آية اليوم، تفسير مبسّط، ومثال من حياتك." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Tadabbur,

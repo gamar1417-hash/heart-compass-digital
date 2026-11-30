@@ -8,3 +8,5 @@
 - [x] Connect all new private counters to the cumulative Paradise scene.
 - [x] Add illness, worry, sadness, and pain counters with gentle doctrinal wording.
 - [x] Let today's entries be decremented safely, and make the Paradise scene read the cumulative total by default.
+- [x] Remove the requested verse from displayed content and show the supplied introduction on the home screen.
+- [x] Diagnose and verify all page-loading failures without changing private access boundaries (all 23 content pages open; signed-in community and legacy daily logs verified).

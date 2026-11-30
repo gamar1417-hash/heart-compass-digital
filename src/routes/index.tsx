@@ -38,7 +38,7 @@ const quick = [
 function Home() {
   const [accepted, setAccepted] = useLocalState("welcomed", false);
   const { total, streak } = useDayLog();
-  const aya = ayat[new Date().getDate() % ayat.length]!;
+  const aya = ayat[new Date().getDate() % ayat.length];
 
   if (!accepted) {
     return (
@@ -77,6 +77,10 @@ function Home() {
         emoji="🌤️"
       />
 
+      <p className="text-sm leading-loose text-muted-foreground">
+        ميزان الآخرة: سجل يومي نجمع فيه حصاد أفعالنا.. نقيّد فيه حسناتٍ نرجو بها جنات النعيم، ونسجل فيه سيئاتٍ ومزالق نخشى بها النار؛ ليكون هذا الجمع والتسجيل دافعاً حنوناً لمراجعة النفس، ومحو الزلات بصادق الاستغفار، فالله أرحم بنا، وباب التوبة دائمًا مفتوح لنعبر معاً إلى مراقي الفلاح والرضوان.
+      </p>
+
       <div className="grid grid-cols-3 gap-2">
         <Card className="text-center">
           <p className="text-2xl font-bold text-primary">{total}</p>
@@ -113,14 +117,14 @@ function Home() {
         </Link>
       </Card>
 
-      <Card>
+      {aya && <Card>
         <p className="text-xs text-muted-foreground">آية اليوم</p>
         <p className="mt-1 font-display text-xl leading-loose">﴿{aya.text}﴾</p>
         <p className="mt-1 text-xs text-muted-foreground">{aya.ref}</p>
         <Link to="/tadabbur" className="mt-3 inline-block text-sm font-semibold text-primary">
           اقرأ التدبّر ←
         </Link>
-      </Card>
+      </Card>}
 
       <section>
         <h2 className="mb-2 text-sm font-bold text-muted-foreground">إجراءات سريعة</h2>

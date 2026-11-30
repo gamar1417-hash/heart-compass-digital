@@ -13,6 +13,8 @@ export const Route = createFileRoute("/prayer")({
       },
       { property: "og:title", content: "صفحة الصلاة" },
       { property: "og:description", content: "مبادرة إلى الوقت وسنن رواتب وأذكار بعد الصلاة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Prayer,

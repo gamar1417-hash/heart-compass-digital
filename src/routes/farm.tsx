@@ -15,6 +15,8 @@ export const Route = createFileRoute("/farm")({
       },
       { property: "og:title", content: "جنة الغراس" },
       { property: "og:description", content: "مشهد أخضر واسع يكبر مع مداومتك على الذكر والسنن." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Farm,

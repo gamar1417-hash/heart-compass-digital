@@ -13,6 +13,8 @@ export const Route = createFileRoute("/feedback")({
       },
       { property: "og:title", content: "صندوق الاقتراحات" },
       { property: "og:description", content: "شاركنا اقتراحك بلطف — المحتوى المسيء يُراجع ويُخفى." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Feedback,

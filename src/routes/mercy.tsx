@@ -13,6 +13,8 @@ export const Route = createFileRoute("/mercy")({
       },
       { property: "og:title", content: "لا تقنطوا من رحمة الله" },
       { property: "og:description", content: "مسار رحيم بعد الخطأ: استغفار، سكون، ثم خطوة صغيرة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Mercy,

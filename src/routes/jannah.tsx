@@ -4,6 +4,14 @@ import { useDayLog } from '../lib/store';
 import { ParadiseScene } from "@/components/paradise";
 
 export const Route = createFileRoute('/jannah')({
+  head: () => ({ meta: [
+    { title: "جنتي — مشهد النعيم التراكمي الرمزي" },
+    { name: "description", content: "مشهد جنة رمزي لمتابعة المداومة على الأعمال، دون احتساب الأجر أو الحكم على القبول." },
+    { property: "og:title", content: "جنتي — مشهد النعيم التراكمي الرمزي" },
+    { property: "og:description", content: "تقدّم شخصي تحفيزي مرتبط بسجلك، لا وعد ديني ولا تقدير للأجر." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Jannah,
 });
 
